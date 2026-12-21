@@ -37,7 +37,7 @@ A fast, offline-first desktop Bible reader and study companion built with Python
 Requires Python 3.10+, `customtkinter`, and `requests`:
 
 ```powershell
-python "C:\Users\HP\OneDrive\Desktop\Bible\study_desk.py"
+python your_folder\study_desk.py"
 ```
 
 ## Running the Executable
