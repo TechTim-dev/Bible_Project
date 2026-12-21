@@ -7,6 +7,7 @@ import json
 import os
 import random
 import re
+import sys
 from typing import Any
 from urllib.parse import quote
 
@@ -15,13 +16,20 @@ try:
 except ImportError:  # pragma: no cover
     requests = None
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-BIBLE_DATA_DIR = os.path.join(BASE_DIR, "Bible-kjv-master")
-STUDY_LIBRARY_FILE = os.path.join(BASE_DIR, "study_library.json")
-MARK_COMMENTARY_FILE = os.path.join(BASE_DIR, "Mark_Chapter1_Commentary.json")
-BOOKMARKS_FILE = os.path.join(BASE_DIR, "bookmarks_study.json")
-SETTINGS_FILE = os.path.join(BASE_DIR, "study_settings.json")
-ONLINE_CACHE_FILE = os.path.join(BASE_DIR, "online_chapters_cache.json")
+if getattr(sys, "frozen", False):
+    RESOURCE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+    USER_DATA_DIR = os.path.dirname(sys.executable)
+else:
+    RESOURCE_DIR = os.path.dirname(os.path.abspath(__file__))
+    USER_DATA_DIR = RESOURCE_DIR
+
+BASE_DIR = RESOURCE_DIR
+BIBLE_DATA_DIR = os.path.join(RESOURCE_DIR, "Bible-kjv-master")
+STUDY_LIBRARY_FILE = os.path.join(RESOURCE_DIR, "study_library.json")
+MARK_COMMENTARY_FILE = os.path.join(RESOURCE_DIR, "Mark_Chapter1_Commentary.json")
+BOOKMARKS_FILE = os.path.join(USER_DATA_DIR, "bookmarks_study.json")
+SETTINGS_FILE = os.path.join(USER_DATA_DIR, "study_settings.json")
+ONLINE_CACHE_FILE = os.path.join(USER_DATA_DIR, "online_chapters_cache.json")
 
 TRANSLATIONS = ["kjv", "web", "asv", "bbe"]
 
